@@ -1,32 +1,48 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { FiArrowRight, FiDownload } from 'react-icons/fi'
 import HeroSection from '../components/sections/HeroSection'
 import SkillsMarquee from '../components/sections/SkillsMarquee'
 import FeaturedProjects from '../components/sections/FeaturedProjects'
 import ExperienceTimeline from '../components/sections/ExperienceTimeline'
+import AnimatedBackground from '../components/ui/AnimatedBackground'
+import { useRole } from '../context/RoleContext'
 import useFetch from '../hooks/useFetch'
-import { profileService, projectService, skillService } from '../services/api'
+import { profileService } from '../services/api'
 
 function Home() {
+  const { roleSlug } = useParams()
+  const { switchRole, activeRole, roleData } = useRole()
   const { data: profile } = useFetch(() => profileService.get())
-  const { data: projects } = useFetch(() => projectService.getFeatured())
-  const { data: skills } = useFetch(() => skillService.getAll())
+
+  // Handle URL-based role switching (admin/internal use)
+  useEffect(() => {
+    if (roleSlug && activeRole && roleSlug !== activeRole.slug) {
+      switchRole(roleSlug)
+    }
+  }, [roleSlug, activeRole, switchRole])
+
+  // Get resume from role data or profile
+  const resumeUrl = roleData?.resume || profile?.resume
 
   return (
-    <div>
+    <div className="relative">
+      {/* Animated Background */}
+      <AnimatedBackground />
+
       {/* Hero */}
       <HeroSection profile={profile} />
 
       {/* Skills */}
-      <SkillsMarquee skills={skills} />
+      <SkillsMarquee />
 
       {/* Experience Timeline */}
       <ExperienceTimeline />
 
       {/* Featured Projects */}
       <section id="work">
-        <FeaturedProjects projects={projects} />
+        <FeaturedProjects />
       </section>
 
       {/* CTA Section */}
@@ -54,9 +70,9 @@ function Home() {
                   Get in Touch <FiArrowRight />
                 </motion.button>
               </Link>
-              {profile?.resume && (
+              {resumeUrl && (
                 <motion.a
-                  href={profile.resume}
+                  href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05 }}

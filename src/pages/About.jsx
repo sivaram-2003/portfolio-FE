@@ -1,15 +1,17 @@
 import { motion } from 'framer-motion'
 import { FiDownload, FiMapPin, FiMail, FiPhone, FiBriefcase, FiAward } from 'react-icons/fi'
+import { useRole } from '../context/RoleContext'
 import Loading from '../components/ui/Loading'
+import ExperienceTimeline from '../components/sections/ExperienceTimeline'
 import useFetch from '../hooks/useFetch'
-import { profileService, skillService, experienceService } from '../services/api'
+import { profileService, experienceService } from '../services/api'
 
 function About() {
+  const { roleData, skills, activeRole, loading: roleLoading } = useRole()
   const { data: profile, loading: profileLoading } = useFetch(() => profileService.get())
-  const { data: skills, loading: skillsLoading } = useFetch(() => skillService.getAll())
-  const { data: timeline, loading: timelineLoading } = useFetch(() => experienceService.getTimeline())
+  const { data: timeline } = useFetch(() => experienceService.getTimeline())
 
-  if (profileLoading) {
+  if (profileLoading || roleLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loading message="Loading profile..." />
@@ -17,29 +19,34 @@ function About() {
     )
   }
 
+  const bio = roleData?.bio_override || profile?.bio
+  const resumeUrl = roleData?.resume || profile?.resume
+
   return (
-    <div className="pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12 sm:mb-16 md:mb-20"
         >
-          <span className="text-primary-500 font-medium mb-4 block">About Me</span>
-          <h1 className="text-responsive-lg font-display font-bold text-white mb-6">
-            Turning Ideas Into <span className="gradient-text">Reality</span>
+          <span className="text-primary-400 text-xs sm:text-sm font-medium mb-2 sm:mb-3 block">About Me</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white">
+            Turning Ideas Into <span className="text-primary-400">Reality</span>
           </h1>
         </motion.div>
 
         {/* Profile Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 mb-16 sm:mb-20 md:mb-24">
+          
           {/* Avatar */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             className="lg:col-span-1 flex justify-center"
           >
             <div className="relative">
@@ -47,76 +54,79 @@ function About() {
                 <img
                   src={profile.avatar}
                   alt={profile.full_name}
-                  className="w-72 h-72 rounded-3xl object-cover shadow-2xl shadow-primary-500/20"
+                  className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-2xl sm:rounded-3xl object-cover shadow-2xl shadow-primary-500/10"
                 />
               ) : (
-                <div className="w-72 h-72 rounded-3xl bg-gradient-to-br from-primary-600 to-accent-600 flex items-center justify-center text-7xl font-display font-bold text-white shadow-2xl shadow-primary-500/20">
-                  {profile?.full_name?.charAt(0) || 'B'}
+                <div className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-5xl sm:text-6xl md:text-7xl font-display font-bold text-white shadow-2xl shadow-primary-500/10">
+                  {profile?.full_name?.charAt(0) || 'S'}
                 </div>
               )}
-              {/* Decorative ring */}
-              <div className="absolute -inset-3 rounded-3xl border border-primary-500/20 -z-10" />
-              <div className="absolute -inset-6 rounded-3xl border border-primary-500/10 -z-10" />
+              <div className="absolute -inset-2 sm:-inset-3 rounded-2xl sm:rounded-3xl border border-primary-500/20 -z-10" />
             </div>
           </motion.div>
 
           {/* Bio */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="lg:col-span-2"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-2 text-center lg:text-left"
           >
-            <h2 className="text-3xl font-display font-bold text-white mb-2">
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-white mb-1 sm:mb-2">
               {profile?.full_name || 'Battala Sivaram'}
             </h2>
-            <p className="text-primary-400 font-medium text-lg mb-6">
-              {profile?.title || 'Mobile Application Developer'}
+            <p className="text-primary-400 font-medium text-base sm:text-lg mb-3 sm:mb-4">
+              {activeRole?.title || profile?.title || 'Mobile Application Developer'}
             </p>
             
-            <div className="flex flex-wrap gap-4 mb-6">
+            {roleData?.experience_display && (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-xs sm:text-sm mb-4 sm:mb-6">
+                <FiBriefcase size={12} className="sm:w-3.5 sm:h-3.5" />
+                {roleData.experience_display} Experience
+              </div>
+            )}
+            
+            <div className="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4 mb-4 sm:mb-6 text-sm">
               {profile?.location && (
-                <span className="flex items-center gap-2 text-dark-400">
-                  <FiMapPin className="text-primary-500" /> {profile.location}
+                <span className="flex items-center gap-1.5 text-dark-400">
+                  <FiMapPin className="text-primary-500" size={14} /> {profile.location}
                 </span>
               )}
               {profile?.email && (
-                <span className="flex items-center gap-2 text-dark-400">
-                  <FiMail className="text-primary-500" /> {profile.email}
+                <span className="flex items-center gap-1.5 text-dark-400">
+                  <FiMail className="text-primary-500" size={14} /> 
+                  <span className="hidden sm:inline">{profile.email}</span>
+                  <span className="sm:hidden">Email</span>
                 </span>
               )}
               {profile?.phone && (
-                <span className="flex items-center gap-2 text-dark-400">
-                  <FiPhone className="text-primary-500" /> {profile.phone}
+                <span className="flex items-center gap-1.5 text-dark-400">
+                  <FiPhone className="text-primary-500" size={14} /> {profile.phone}
                 </span>
               )}
             </div>
 
-            <p className="text-dark-300 leading-relaxed whitespace-pre-line mb-8">
-              {profile?.bio || 'Loading bio...'}
+            <p className="text-dark-300 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6 sm:mb-8">
+              {bio || 'Loading bio...'}
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              {profile?.resume && (
-                <motion.a
-                  href={profile.resume}
+            <div className="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4">
+              {resumeUrl && (
+                <a
+                  href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-700 rounded-full font-medium text-white shadow-lg shadow-primary-500/25"
+                  className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-primary-500 hover:bg-primary-600 rounded-full font-medium text-white text-sm sm:text-base transition-colors"
                 >
-                  <FiDownload /> Download Resume
-                </motion.a>
+                  <FiDownload size={16} /> Download Resume
+                </a>
               )}
-              <motion.a
+              <a
                 href={`mailto:${profile?.email}`}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-2 px-6 py-3 glass-light rounded-full font-medium text-white hover:bg-white/10"
+                className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-dark-800 hover:bg-dark-700 border border-dark-700 rounded-full font-medium text-white text-sm sm:text-base transition-colors"
               >
-                <FiMail /> Contact Me
-              </motion.a>
+                <FiMail size={16} /> Contact Me
+              </a>
             </div>
           </motion.div>
         </div>
@@ -125,189 +135,101 @@ function About() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-24"
+          className="mb-16 sm:mb-20 md:mb-24"
         >
-          <div className="text-center mb-12">
-            <span className="text-primary-500 font-medium mb-4 block">My Expertise</span>
-            <h2 className="text-responsive-md font-display font-bold text-white">
-              Skills & <span className="gradient-text">Technologies</span>
+          <div className="text-center mb-8 sm:mb-10 md:mb-12">
+            <span className="text-primary-400 text-xs sm:text-sm font-medium mb-2 block">My Expertise</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white">
+              Skills & Technologies
             </h2>
           </div>
 
-          {skillsLoading ? (
-            <Loading message="Loading skills..." />
-          ) : skills?.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {skills.map((category, index) => (
+          {skills?.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+              {skills.map((skill, index) => (
                 <motion.div
-                  key={category.id}
-                  initial={{ opacity: 0, y: 40 }}
+                  key={skill.id}
+                  initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.3, delay: index * 0.02 }}
                   viewport={{ once: true }}
-                  className="p-6 rounded-2xl bg-dark-900/50 border border-dark-800 hover:border-primary-500/30 transition-colors"
+                  className="p-3 sm:p-4 rounded-xl bg-dark-900/50 border border-dark-800 hover:border-primary-500/30 transition-colors text-center"
                 >
-                  <h3 className="text-lg font-display font-semibold text-white mb-4 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-primary-500" />
-                    {category.name}
-                  </h3>
-                  <div className="space-y-3">
-                    {category.skills.map((skill) => (
-                      <SkillBar key={skill.id} skill={skill} />
+                  <span className="text-white font-medium text-xs sm:text-sm block mb-2">{skill.name}</span>
+                  
+                  <div className="flex justify-center gap-1">
+                    {[1, 2, 3, 4, 5].map((level) => (
+                      <span
+                        key={level}
+                        className={`w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full ${
+                          level <= skill.effective_proficiency 
+                            ? 'bg-primary-500' 
+                            : 'bg-dark-700'
+                        }`}
+                      />
                     ))}
                   </div>
+                  
+                  {skill.is_primary && (
+                    <span className="inline-block mt-2 px-1.5 sm:px-2 py-0.5 rounded bg-primary-500/10 text-primary-400 text-[9px] sm:text-[10px] font-medium">
+                      Primary
+                    </span>
+                  )}
                 </motion.div>
               ))}
             </div>
           ) : (
-            <p className="text-center text-dark-400">No skills added yet.</p>
+            <p className="text-center text-dark-400">Loading skills...</p>
           )}
         </motion.div>
 
         {/* Experience Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-24"
-        >
-          <div className="text-center mb-12">
-            <span className="text-primary-500 font-medium mb-4 block">Career Path</span>
-            <h2 className="text-responsive-md font-display font-bold text-white">
-              Work <span className="gradient-text">Experience</span>
-            </h2>
-          </div>
-
-          {timelineLoading ? (
-            <Loading message="Loading experience..." />
-          ) : timeline?.experiences?.length > 0 ? (
-            <div className="relative">
-              {/* Timeline line */}
-              <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-primary-500 via-primary-500/50 to-transparent hidden md:block" />
-              
-              <div className="space-y-8">
-                {timeline.experiences.map((exp, index) => (
-                  <motion.div
-                    key={exp.id}
-                    initial={{ opacity: 0, x: -40 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="relative pl-0 md:pl-20"
-                  >
-                    {/* Timeline dot */}
-                    <div className="absolute left-6 top-6 w-4 h-4 rounded-full bg-primary-500 border-4 border-dark-950 hidden md:block" />
-                    
-                    <div className="p-6 rounded-2xl bg-dark-900/50 border border-dark-800 hover:border-primary-500/30 transition-colors">
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                        <div>
-                          <h3 className="text-xl font-display font-semibold text-white">
-                            {exp.role}
-                          </h3>
-                          <p className="text-primary-400 font-medium">{exp.company}</p>
-                        </div>
-                        <span className="text-dark-400 text-sm mt-2 md:mt-0 flex items-center gap-2">
-                          <FiBriefcase className="text-primary-500" />
-                          {exp.start_date} - {exp.is_current ? 'Present' : exp.end_date}
-                        </span>
-                      </div>
-                      {exp.location && (
-                        <p className="text-dark-400 text-sm mb-3 flex items-center gap-2">
-                          <FiMapPin className="text-primary-500" /> {exp.location}
-                        </p>
-                      )}
-                      <p className="text-dark-300 whitespace-pre-line mb-4">{exp.description}</p>
-                      {exp.technologies_list?.length > 0 && (
-                        <div className="flex flex-wrap gap-2">
-                          {exp.technologies_list.map((tech, i) => (
-                            <span
-                              key={i}
-                              className="px-3 py-1 text-xs bg-dark-800 text-dark-300 rounded-full"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <p className="text-center text-dark-400">No work experience added yet.</p>
-          )}
-        </motion.div>
+        <ExperienceTimeline showAll={true} />
 
         {/* Education Section */}
         {timeline?.education?.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
+            className="mt-16 sm:mt-20"
           >
-            <div className="text-center mb-12">
-              <span className="text-primary-500 font-medium mb-4 block">Academic Background</span>
-              <h2 className="text-responsive-md font-display font-bold text-white">
-                <span className="gradient-text">Education</span>
+            <div className="text-center mb-8 sm:mb-10 md:mb-12">
+              <span className="text-primary-400 text-xs sm:text-sm font-medium mb-2 block">Academic Background</span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white">
+                Education
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {timeline.education.map((edu, index) => (
                 <motion.div
                   key={edu.id}
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="p-6 rounded-2xl bg-dark-900/50 border border-dark-800 hover:border-primary-500/30 transition-colors"
+                  className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-dark-900/50 border border-dark-800 hover:border-primary-500/30 transition-colors"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-600 to-primary-700 flex items-center justify-center mb-4">
-                    <FiAward className="text-white" size={24} />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary-500/20 flex items-center justify-center mb-3 sm:mb-4">
+                    <FiAward className="text-primary-400" size={20} />
                   </div>
-                  <h3 className="text-lg font-display font-semibold text-white mb-1">
+                  <h3 className="text-base sm:text-lg font-display font-semibold text-white mb-1">
                     {edu.degree}
                   </h3>
-                  <p className="text-primary-400 font-medium mb-2">{edu.institution}</p>
-                  <p className="text-dark-400 text-sm mb-2">{edu.field_of_study}</p>
-                  <p className="text-dark-500 text-sm">
+                  <p className="text-primary-400 font-medium text-sm mb-1 sm:mb-2">{edu.institution}</p>
+                  <p className="text-dark-400 text-xs sm:text-sm mb-1 sm:mb-2">{edu.field_of_study}</p>
+                  <p className="text-dark-500 text-xs sm:text-sm">
                     {edu.start_date} - {edu.end_date || 'Present'}
                   </p>
-                  {edu.description && (
-                    <p className="text-accent-400 font-medium mt-3">{edu.description}</p>
-                  )}
                 </motion.div>
               ))}
             </div>
           </motion.div>
         )}
-      </div>
-    </div>
-  )
-}
-
-function SkillBar({ skill }) {
-  const proficiencyWidth = (skill.proficiency / 5) * 100
-
-  return (
-    <div>
-      <div className="flex justify-between items-center mb-1">
-        <span className="text-dark-300 text-sm font-medium">{skill.name}</span>
-        <span className="text-dark-500 text-xs">{skill.proficiency_label}</span>
-      </div>
-      <div className="h-1.5 bg-dark-800 rounded-full overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: `${proficiencyWidth}%` }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-          viewport={{ once: true }}
-          className="h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full"
-        />
       </div>
     </div>
   )

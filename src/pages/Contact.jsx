@@ -58,116 +58,109 @@ function Contact() {
   }
 
   return (
-    <div className="pt-32 pb-20 relative">
-      {/* Background elements */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 -right-20 w-96 h-96 bg-primary-600/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 -left-20 w-80 h-80 bg-accent-500/15 rounded-full blur-[100px]" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div className="pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.6 }}
+          className="text-center mb-10 sm:mb-12 md:mb-16"
         >
-          <span className="text-primary-500 font-medium mb-4 block">Get in Touch</span>
-          <h1 className="text-responsive-lg font-display font-bold text-white mb-6">
-            Let's Work <span className="gradient-text">Together</span>
+          <span className="text-primary-400 text-xs sm:text-sm font-medium mb-2 sm:mb-3 block">Get in Touch</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-4 sm:mb-6">
+            Let's Work <span className="text-primary-400">Together</span>
           </h1>
-          <p className="text-dark-400 max-w-2xl mx-auto text-lg">
-            Have a project in mind or want to discuss an opportunity? 
-            I'd love to hear from you!
+          <p className="text-dark-400 max-w-lg mx-auto text-sm sm:text-base md:text-lg px-4">
+            Have a project in mind? I'd love to hear from you!
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-12">
+          
           {/* Contact Information */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="lg:col-span-2"
           >
-            <div className="p-8 rounded-3xl bg-gradient-to-br from-primary-900/30 to-dark-900 border border-primary-500/20">
-              <h2 className="text-2xl font-display font-bold text-white mb-6">
-                Contact Information
+            <div className="p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-dark-900/50 border border-dark-800">
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-white mb-5 sm:mb-6">
+                Contact Info
               </h2>
               
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-primary-500/10 text-primary-400">
-                    <FiMail size={22} />
+              <div className="space-y-4 sm:space-y-5">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-primary-500/10 text-primary-400 flex-shrink-0">
+                    <FiMail size={18} className="sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <p className="text-dark-400 text-sm mb-1">Email</p>
+                  <div className="min-w-0">
+                    <p className="text-dark-500 text-xs sm:text-sm mb-0.5">Email</p>
                     <a
                       href={`mailto:${profile?.email}`}
-                      className="text-white hover:text-primary-400 transition-colors"
+                      className="text-white hover:text-primary-400 transition-colors text-sm sm:text-base break-all"
                     >
                       {profile?.email || 'battalasiva2003@gmail.com'}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-primary-500/10 text-primary-400">
-                    <FiPhone size={22} />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-primary-500/10 text-primary-400 flex-shrink-0">
+                    <FiPhone size={18} className="sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <p className="text-dark-400 text-sm mb-1">Phone</p>
+                    <p className="text-dark-500 text-xs sm:text-sm mb-0.5">Phone</p>
                     <a
                       href={`tel:${profile?.phone}`}
-                      className="text-white hover:text-primary-400 transition-colors"
+                      className="text-white hover:text-primary-400 transition-colors text-sm sm:text-base"
                     >
                       +91 {profile?.phone || '9491839431'}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-primary-500/10 text-primary-400">
-                    <FiMapPin size={22} />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-primary-500/10 text-primary-400 flex-shrink-0">
+                    <FiMapPin size={18} className="sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <p className="text-dark-400 text-sm mb-1">Location</p>
-                    <p className="text-white">
-                      {profile?.location || 'Srikakulam, Andhra Pradesh, India'}
+                    <p className="text-dark-500 text-xs sm:text-sm mb-0.5">Location</p>
+                    <p className="text-white text-sm sm:text-base">
+                      {profile?.location || 'Srikakulam, AP, India'}
                     </p>
                   </div>
                 </div>
               </div>
 
               {/* Social Links */}
-              <div className="mt-10 pt-8 border-t border-dark-700/50">
-                <p className="text-dark-400 text-sm mb-4">Follow me on</p>
-                <div className="flex gap-3">
+              <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-dark-800">
+                <p className="text-dark-500 text-xs sm:text-sm mb-3">Connect with me</p>
+                <div className="flex gap-2 sm:gap-3">
                   {socialLinks.map((social, index) => (
-                    <motion.a
+                    <a
                       key={index}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="p-3 rounded-xl bg-dark-800/50 text-dark-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all"
+                      className="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-dark-800 text-dark-400 hover:text-primary-400 hover:bg-dark-700 transition-all"
                       aria-label={social.label}
                     >
-                      <social.icon size={20} />
-                    </motion.a>
+                      <social.icon size={18} className="sm:w-5 sm:h-5" />
+                    </a>
                   ))}
                 </div>
               </div>
 
               {/* Availability */}
-              <div className="mt-8 p-4 rounded-2xl bg-green-500/10 border border-green-500/20">
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
+              <div className="mt-5 sm:mt-6 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-green-500/10 border border-green-500/20">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500 animate-pulse flex-shrink-0" />
                   <div>
-                    <p className="text-green-400 font-medium">Available for work</p>
-                    <p className="text-dark-400 text-sm">Notice: Immediate - 30 days</p>
+                    <p className="text-green-400 font-medium text-sm sm:text-base">Available for work</p>
+                    <p className="text-dark-500 text-xs sm:text-sm">Immediate - 30 days notice</p>
                   </div>
                 </div>
               </div>
@@ -176,13 +169,13 @@ function Contact() {
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
             className="lg:col-span-3"
           >
-            <div className="p-8 rounded-3xl bg-dark-900/50 border border-dark-800">
-              <h2 className="text-2xl font-display font-bold text-white mb-6">
+            <div className="p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-dark-900/50 border border-dark-800">
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-white mb-5 sm:mb-6">
                 Send a Message
               </h2>
 
@@ -190,21 +183,21 @@ function Contact() {
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className={`p-4 rounded-xl mb-6 flex items-center gap-3 ${
+                  className={`p-3 sm:p-4 rounded-lg sm:rounded-xl mb-5 sm:mb-6 flex items-center gap-2 sm:gap-3 text-sm ${
                     status.type === 'success'
                       ? 'bg-green-500/10 border border-green-500/20 text-green-400'
                       : 'bg-red-500/10 border border-red-500/20 text-red-400'
                   }`}
                 >
-                  {status.type === 'success' && <FiCheck size={20} />}
+                  {status.type === 'success' && <FiCheck size={18} />}
                   {status.message}
                 </motion.div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
-                    <label htmlFor="name" className="block text-dark-300 text-sm font-medium mb-2">
+                    <label htmlFor="name" className="block text-dark-400 text-xs sm:text-sm font-medium mb-1.5 sm:mb-2">
                       Your Name
                     </label>
                     <input
@@ -215,12 +208,12 @@ function Contact() {
                       onChange={handleChange}
                       required
                       placeholder="John Doe"
-                      className="w-full px-4 py-3 bg-dark-800/50 border border-dark-700 rounded-xl text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-dark-800 border border-dark-700 rounded-lg sm:rounded-xl text-white placeholder-dark-500 text-sm sm:text-base focus:outline-none focus:border-primary-500 transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-dark-300 text-sm font-medium mb-2">
+                    <label htmlFor="email" className="block text-dark-400 text-xs sm:text-sm font-medium mb-1.5 sm:mb-2">
                       Your Email
                     </label>
                     <input
@@ -231,13 +224,13 @@ function Contact() {
                       onChange={handleChange}
                       required
                       placeholder="john@example.com"
-                      className="w-full px-4 py-3 bg-dark-800/50 border border-dark-700 rounded-xl text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-dark-800 border border-dark-700 rounded-lg sm:rounded-xl text-white placeholder-dark-500 text-sm sm:text-base focus:outline-none focus:border-primary-500 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-dark-300 text-sm font-medium mb-2">
+                  <label htmlFor="subject" className="block text-dark-400 text-xs sm:text-sm font-medium mb-1.5 sm:mb-2">
                     Subject
                   </label>
                   <input
@@ -248,12 +241,12 @@ function Contact() {
                     onChange={handleChange}
                     required
                     placeholder="Project Inquiry"
-                    className="w-full px-4 py-3 bg-dark-800/50 border border-dark-700 rounded-xl text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors"
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-dark-800 border border-dark-700 rounded-lg sm:rounded-xl text-white placeholder-dark-500 text-sm sm:text-base focus:outline-none focus:border-primary-500 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-dark-300 text-sm font-medium mb-2">
+                  <label htmlFor="message" className="block text-dark-400 text-xs sm:text-sm font-medium mb-1.5 sm:mb-2">
                     Message
                   </label>
                   <textarea
@@ -262,30 +255,28 @@ function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    rows="5"
+                    rows="4"
                     placeholder="Tell me about your project..."
-                    className="w-full px-4 py-3 bg-dark-800/50 border border-dark-700 rounded-xl text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors resize-none"
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-dark-800 border border-dark-700 rounded-lg sm:rounded-xl text-white placeholder-dark-500 text-sm sm:text-base focus:outline-none focus:border-primary-500 transition-colors resize-none"
                   />
                 </div>
 
-                <motion.button
+                <button
                   type="submit"
                   disabled={submitting}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-500 hover:to-primary-600 rounded-xl font-semibold text-white shadow-lg shadow-primary-500/25 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className="w-full py-3 sm:py-3.5 bg-primary-500 hover:bg-primary-600 rounded-lg sm:rounded-xl font-semibold text-white text-sm sm:text-base flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   {submitting ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       Sending...
                     </>
                   ) : (
                     <>
-                      <FiSend /> Send Message
+                      <FiSend size={16} /> Send Message
                     </>
                   )}
-                </motion.button>
+                </button>
               </form>
             </div>
           </motion.div>
